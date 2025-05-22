@@ -9,7 +9,7 @@ public class MediumAi extends Ai {
   }
 
   @Override
-  public void checkStrategyUpdate(int round) {
+  public void checkStrategyUpdate(int round, boolean wonLastRound) {
     if (round > 1) {
       setStrategy(new AvoidLast());
     }

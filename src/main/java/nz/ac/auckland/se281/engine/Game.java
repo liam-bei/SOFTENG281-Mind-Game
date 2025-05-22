@@ -18,6 +18,7 @@ public class Game {
   private Colour powerColour;
   private Colour[] playerMoves;
   private Colour lastMove;
+  private boolean wonLastRound;
 
   public Game() {}
 
@@ -32,6 +33,7 @@ public class Game {
     this.powerColour = null;
     this.playerMoves = new Colour[numRounds];
     this.lastMove = null;
+    wonLastRound = false;
   }
 
   public void play() {
@@ -57,7 +59,7 @@ public class Game {
       }
     }
 
-    ai.checkStrategyUpdate(round);
+    ai.checkStrategyUpdate(round, wonLastRound);
 
     // AI player input
     aiColours = this.ai.chooseColours(playerMoves, lastMove);
@@ -80,12 +82,14 @@ public class Game {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 0);
     }
     if (aiColours[1] == playerColours[0]) {
+      wonLastRound = true;
       if (round % 3 == 0 && aiColours[1] == powerColour) {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
       } else {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
       }
     } else {
+      wonLastRound = false;
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
     }
 

@@ -10,9 +10,13 @@ public abstract class Ai {
     this.strategy = strategy;
   }
 
+  public Strategy getStrategy() {
+    return this.strategy;
+  }
+
   public Colour[] chooseColours(Colour[] playerMoves, Colour lastMove) {
     return this.strategy.chooseColours(playerMoves, lastMove);
   }
 
-  public void checkStrategyUpdate(int round) {}
+  public void checkStrategyUpdate(int round, boolean wonLastRound) {}
 }

@@ -1,3 +1,9 @@
 package nz.ac.auckland.se281.ai;
 
-public class MediumAi extends Ai {}
+import nz.ac.auckland.se281.strategy.Random;
+
+public class MediumAi extends Ai {
+  public MediumAi() {
+    setStrategy(new Random());
+  }
+}

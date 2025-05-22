@@ -19,6 +19,7 @@ public class Game {
   private Colour[] playerMoves;
   private Colour lastMove;
   private boolean wonLastRound;
+  private boolean activeGame;
 
   public Game() {}
 
@@ -34,9 +35,15 @@ public class Game {
     this.playerMoves = new Colour[numRounds];
     this.lastMove = null;
     wonLastRound = false;
+    this.activeGame = true;
   }
 
   public void play() {
+    if (!activeGame) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+      return;
+    }
+
     MessageCli.START_ROUND.printMessage(round, numRounds);
 
     // Human player input

@@ -21,7 +21,15 @@ public class Game {
   public void play() {
     MessageCli.START_ROUND.printMessage(round, numRounds);
     MessageCli.ASK_HUMAN_INPUT.printMessage();
-    String input = Utils.scanner.nextLine();
+    while (true) {
+      String input = Utils.scanner.nextLine();
+      String[] inputs = input.split(" ");
+      if (inputs.length != 2) {
+        MessageCli.INVALID_HUMAN_INPUT.printMessage();
+        continue;
+      }
+      break;
+    }
     round++;
   }
 

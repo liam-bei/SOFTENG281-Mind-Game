@@ -64,9 +64,13 @@ public class Game {
     // Get round outcome
     if (playerColours[1] == aiColours[0]) {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 1);
+    } else {
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 0);
     }
     if (aiColours[1] == playerColours[0]) {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+    } else {
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
     }
 
     round++;

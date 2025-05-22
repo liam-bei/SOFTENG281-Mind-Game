@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281.ai;
 
+import nz.ac.auckland.se281.model.Colour;
 import nz.ac.auckland.se281.strategy.Strategy;
 
 public abstract class Ai {
@@ -7,5 +8,9 @@ public abstract class Ai {
 
   public void setStrategy(Strategy strategy) {
     this.strategy = strategy;
+  }
+
+  public Colour[] chooseColours() {
+    return this.strategy.chooseColours();
   }
 }

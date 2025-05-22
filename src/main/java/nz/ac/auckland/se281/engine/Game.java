@@ -1,6 +1,8 @@
 package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.Main.Difficulty;
+import nz.ac.auckland.se281.ai.Ai;
+import nz.ac.auckland.se281.ai.AiFactory;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
 import nz.ac.auckland.se281.model.Colour;
@@ -10,6 +12,9 @@ public class Game {
   private String playerName;
   private int round;
   private int numRounds;
+  private Ai ai;
+  private Colour[] playerColours;
+  private Colour[] aiColours;
 
   public Game() {}
 
@@ -18,10 +23,15 @@ public class Game {
     MessageCli.WELCOME_PLAYER.printMessage(playerName);
     this.round = 1;
     this.numRounds = numRounds;
+    this.ai = AiFactory.createAi(difficulty);
+    this.playerColours = new Colour[2];
+    this.aiColours = new Colour[2];
   }
 
   public void play() {
     MessageCli.START_ROUND.printMessage(round, numRounds);
+
+    // Human player input
     MessageCli.ASK_HUMAN_INPUT.printMessage();
     while (true) {
       String input = Utils.scanner.nextLine();
@@ -30,16 +40,21 @@ public class Game {
         MessageCli.INVALID_HUMAN_INPUT.printMessage();
         continue;
       }
-      Colour chosenColour = Colour.fromInput(inputs[0]);
-      Colour guessedColour = Colour.fromInput(inputs[1]);
-      if (chosenColour == null || guessedColour == null) {
+      playerColours[0] = Colour.fromInput(inputs[0]);
+      playerColours[1] = Colour.fromInput(inputs[1]);
+      if (playerColours[0] == null || playerColours[1] == null) {
         MessageCli.INVALID_HUMAN_INPUT.printMessage();
         continue;
       } else {
-        MessageCli.PRINT_INFO_MOVE.printMessage(playerName, chosenColour, guessedColour);
+        MessageCli.PRINT_INFO_MOVE.printMessage(playerName, playerColours[0], playerColours[1]);
         break;
       }
     }
+
+    // AI player input
+    aiColours = this.ai.chooseColours();
+    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColours[0], aiColours[1]);
+
     if (round % 3 == 0) {
       Colour powerColour = Colour.getRandomColourForPowerColour();
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);

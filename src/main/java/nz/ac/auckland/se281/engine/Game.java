@@ -16,6 +16,8 @@ public class Game {
   private Colour[] playerColours;
   private Colour[] aiColours;
   private Colour powerColour;
+  private Colour[] playerMoves;
+  private Colour lastMove;
 
   public Game() {}
 
@@ -28,6 +30,8 @@ public class Game {
     this.playerColours = new Colour[2];
     this.aiColours = new Colour[2];
     this.powerColour = null;
+    this.playerMoves = new Colour[numRounds];
+    this.lastMove = null;
   }
 
   public void play() {
@@ -53,8 +57,10 @@ public class Game {
       }
     }
 
+    ai.checkStrategyUpdate(round);
+
     // AI player input
-    aiColours = this.ai.chooseColours();
+    aiColours = this.ai.chooseColours(playerMoves, lastMove);
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColours[0], aiColours[1]);
 
     // Power colour
@@ -83,6 +89,8 @@ public class Game {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
     }
 
+    this.playerMoves[round - 1] = playerColours[0];
+    this.lastMove = playerColours[0];
     round++;
   }
 

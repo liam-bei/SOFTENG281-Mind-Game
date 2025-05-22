@@ -38,6 +38,8 @@ public class Game {
     this.lastMove = null;
     wonLastRound = false;
     this.activeGame = true;
+    this.playerPoints = 0;
+    this.aiPoints = 0;
   }
 
   public void play() {

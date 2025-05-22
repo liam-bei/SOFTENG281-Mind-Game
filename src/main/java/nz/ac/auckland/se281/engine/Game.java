@@ -55,10 +55,20 @@ public class Game {
     aiColours = this.ai.chooseColours();
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColours[0], aiColours[1]);
 
+    // Power colour
     if (round % 3 == 0) {
       Colour powerColour = Colour.getRandomColourForPowerColour();
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
     }
+
+    // Get round outcome
+    if (playerColours[1] == aiColours[0]) {
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 1);
+    }
+    if (aiColours[1] == playerColours[0]) {
+      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+    }
+
     round++;
   }
 

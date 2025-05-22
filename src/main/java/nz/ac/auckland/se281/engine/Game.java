@@ -15,6 +15,7 @@ public class Game {
   private Ai ai;
   private Colour[] playerColours;
   private Colour[] aiColours;
+  private Colour powerColour;
 
   public Game() {}
 
@@ -26,6 +27,7 @@ public class Game {
     this.ai = AiFactory.createAi(difficulty);
     this.playerColours = new Colour[2];
     this.aiColours = new Colour[2];
+    this.powerColour = null;
   }
 
   public void play() {
@@ -57,18 +59,26 @@ public class Game {
 
     // Power colour
     if (round % 3 == 0) {
-      Colour powerColour = Colour.getRandomColourForPowerColour();
+      this.powerColour = Colour.getRandomColourForPowerColour();
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
     }
 
     // Get round outcome
     if (playerColours[1] == aiColours[0]) {
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 1);
+      if (round % 3 == 0 && playerColours[1] == powerColour) {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 3);
+      } else {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 1);
+      }
     } else {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 0);
     }
     if (aiColours[1] == playerColours[0]) {
-      MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+      if (round % 3 == 0 && aiColours[1] == powerColour) {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
+      } else {
+        MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+      }
     } else {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
     }

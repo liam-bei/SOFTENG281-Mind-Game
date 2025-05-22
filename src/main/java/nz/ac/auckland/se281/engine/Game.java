@@ -108,7 +108,17 @@ public class Game {
 
     this.playerMoves[round - 1] = playerColours[0];
     this.lastMove = playerColours[0];
-    round++;
+    if (round == numRounds) {
+      showStats();
+      MessageCli.PRINT_END_GAME.printMessage();
+      if (playerPoints > aiPoints) {
+        MessageCli.PRINT_WINNER_GAME.printMessage(playerName);
+      } else if (aiPoints > playerPoints) {
+        MessageCli.PRINT_WINNER_GAME.printMessage(AI_NAME);
+      }
+    } else {
+      round++;
+    }
   }
 
   public void showStats() {

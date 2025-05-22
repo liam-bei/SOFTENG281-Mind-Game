@@ -105,5 +105,10 @@ public class Game {
     round++;
   }
 
-  public void showStats() {}
+  public void showStats() {
+    if (!activeGame) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+      return;
+    }
+  }
 }

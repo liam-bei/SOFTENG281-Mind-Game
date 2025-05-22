@@ -115,6 +115,8 @@ public class Game {
         MessageCli.PRINT_WINNER_GAME.printMessage(playerName);
       } else if (aiPoints > playerPoints) {
         MessageCli.PRINT_WINNER_GAME.printMessage(AI_NAME);
+      } else {
+        MessageCli.PRINT_TIE_GAME.printMessage();
       }
     } else {
       round++;

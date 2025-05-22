@@ -1,3 +1,11 @@
 package nz.ac.auckland.se281.ai;
 
-public abstract class Ai {}
+import nz.ac.auckland.se281.strategy.Strategy;
+
+public abstract class Ai {
+  protected Strategy strategy;
+
+  public void setStrategy(Strategy strategy) {
+    this.strategy = strategy;
+  }
+}

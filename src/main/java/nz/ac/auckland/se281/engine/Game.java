@@ -20,6 +20,8 @@ public class Game {
   private Colour lastMove;
   private boolean wonLastRound;
   private boolean activeGame;
+  private int playerPoints;
+  private int aiPoints;
 
   public Game() {}
 
@@ -82,8 +84,10 @@ public class Game {
     if (playerColours[1] == aiColours[0]) {
       if (round % 3 == 0 && playerColours[1] == powerColour) {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 3);
+        playerPoints += 3;
       } else {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 1);
+        playerPoints++;
       }
     } else {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 0);
@@ -92,8 +96,10 @@ public class Game {
       wonLastRound = true;
       if (round % 3 == 0 && aiColours[1] == powerColour) {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
+        aiPoints += 3;
       } else {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 1);
+        aiPoints++;
       }
     } else {
       wonLastRound = false;
@@ -110,5 +116,7 @@ public class Game {
       MessageCli.GAME_NOT_STARTED.printMessage();
       return;
     }
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(playerName, playerPoints);
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiPoints);
   }
 }

@@ -40,6 +40,10 @@ public class Game {
         break;
       }
     }
+    if (round % 3 == 0) {
+      Colour powerColour = Colour.getRandomColourForPowerColour();
+      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
+    }
     round++;
   }
 

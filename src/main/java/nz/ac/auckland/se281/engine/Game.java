@@ -54,7 +54,7 @@ public class Game {
     MessageCli.ASK_HUMAN_INPUT.printMessage();
     while (true) {
       String input = Utils.scanner.nextLine();
-      String[] inputs = input.split(" ");
+      String[] inputs = input.strip().split(" ");
       if (inputs.length != 2) {
         MessageCli.INVALID_HUMAN_INPUT.printMessage();
         continue;
@@ -120,6 +120,7 @@ public class Game {
       } else {
         MessageCli.PRINT_TIE_GAME.printMessage();
       }
+      this.activeGame = false;
     } else {
       round++;
     }

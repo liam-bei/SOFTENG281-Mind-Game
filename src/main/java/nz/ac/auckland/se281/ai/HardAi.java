@@ -9,6 +9,8 @@ public class HardAi extends Ai {
     setStrategy(new Random());
   }
 
+  // change strategy to LeastUsed after 2 rounds then switch between LeastUsed and AvoidLast
+  // depending on the outcome of the last round
   @Override
   public void checkStrategyUpdate(int round, boolean wonLastRound) {
     if (round > 2) {

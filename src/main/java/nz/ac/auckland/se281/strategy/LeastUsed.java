@@ -10,6 +10,7 @@ public class LeastUsed implements Strategy {
     int yellow = 0;
     int green = 0;
 
+    // Count the number of times each colour has been used
     for (Colour colour : playerMoves) {
       if (colour == Colour.RED) {
         red++;
@@ -22,6 +23,7 @@ public class LeastUsed implements Strategy {
       }
     }
 
+    // Find the least used colour
     Colour minColour = Colour.RED;
     int minCount = red;
     if (green < minCount) {

@@ -26,8 +26,10 @@ public class Game {
   public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
+    // get player name and print welcome message
     this.playerName = options[0];
     MessageCli.WELCOME_PLAYER.printMessage(playerName);
+    // game initialisation and setup
     this.round = 1;
     this.numRounds = numRounds;
     this.ai = AiFactory.createAi(difficulty);
@@ -43,6 +45,7 @@ public class Game {
   }
 
   public void play() {
+    // check to ensure there is an active game
     if (!activeGame) {
       MessageCli.GAME_NOT_STARTED.printMessage();
       return;
@@ -53,37 +56,42 @@ public class Game {
     // Human player input
     MessageCli.ASK_HUMAN_INPUT.printMessage();
     while (true) {
+      // get input
       String input = Utils.scanner.nextLine();
       String[] inputs = input.strip().split(" ");
+      // check correct number of inputs
       if (inputs.length != 2) {
         MessageCli.INVALID_HUMAN_INPUT.printMessage();
         continue;
       }
       playerColours[0] = Colour.fromInput(inputs[0]);
       playerColours[1] = Colour.fromInput(inputs[1]);
+      // check valid inputs
       if (playerColours[0] == null || playerColours[1] == null) {
         MessageCli.INVALID_HUMAN_INPUT.printMessage();
         continue;
       } else {
+        // if inputs correct, print message and break
         MessageCli.PRINT_INFO_MOVE.printMessage(playerName, playerColours[0], playerColours[1]);
         break;
       }
     }
 
+    // check if AI needs to change its strategy
     ai.checkStrategyUpdate(round, wonLastRound);
 
     // AI player input
     aiColours = this.ai.chooseColours(playerMoves, lastMove);
     MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, aiColours[0], aiColours[1]);
 
-    // Power colour
+    // pick power colour every 3 rounds
     if (round % 3 == 0) {
       this.powerColour = Colour.getRandomColourForPowerColour();
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
     }
 
     // Get round outcome
-    if (playerColours[1] == aiColours[0]) {
+    if (playerColours[1] == aiColours[0]) { // player points
       if (round % 3 == 0 && playerColours[1] == powerColour) {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 3);
         playerPoints += 3;
@@ -94,7 +102,7 @@ public class Game {
     } else {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(playerName, 0);
     }
-    if (aiColours[1] == playerColours[0]) {
+    if (aiColours[1] == playerColours[0]) { // AI points
       wonLastRound = true;
       if (round % 3 == 0 && aiColours[1] == powerColour) {
         MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 3);
@@ -108,9 +116,12 @@ public class Game {
       MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, 0);
     }
 
+    // update player move history
     this.playerMoves[round - 1] = playerColours[0];
     this.lastMove = playerColours[0];
+    // check if game is over
     if (round == numRounds) {
+      // print final stats and winner
       showStats();
       MessageCli.PRINT_END_GAME.printMessage();
       if (playerPoints > aiPoints) {
@@ -122,15 +133,18 @@ public class Game {
       }
       this.activeGame = false;
     } else {
+      // if game not over, increment round
       round++;
     }
   }
 
   public void showStats() {
+    // check to ensure there is an active game
     if (!activeGame) {
       MessageCli.GAME_NOT_STARTED.printMessage();
       return;
     }
+    // print player and AI points
     MessageCli.PRINT_PLAYER_POINTS.printMessage(playerName, playerPoints);
     MessageCli.PRINT_PLAYER_POINTS.printMessage(AI_NAME, aiPoints);
   }

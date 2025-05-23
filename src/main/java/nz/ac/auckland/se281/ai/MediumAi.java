@@ -1,17 +1,17 @@
 package nz.ac.auckland.se281.ai;
 
-import nz.ac.auckland.se281.strategy.AvoidLast;
-import nz.ac.auckland.se281.strategy.Random;
+import nz.ac.auckland.se281.strategy.AvoidLastStrategy;
+import nz.ac.auckland.se281.strategy.RandomStrategy;
 
 public class MediumAi extends Ai {
   public MediumAi() {
-    setStrategy(new Random());
+    setStrategy(new RandomStrategy());
   }
 
   @Override
   public void checkStrategyUpdate(int round, boolean wonLastRound) {
     if (round == 2) {
-      setStrategy(new AvoidLast());
+      setStrategy(new AvoidLastStrategy());
     }
   }
 }

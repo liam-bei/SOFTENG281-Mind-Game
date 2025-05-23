@@ -1,13 +1,13 @@
 package nz.ac.auckland.se281.ai;
 
-import nz.ac.auckland.se281.strategy.AvoidLast;
-import nz.ac.auckland.se281.strategy.LeastUsed;
-import nz.ac.auckland.se281.strategy.Random;
+import nz.ac.auckland.se281.strategy.AvoidLastStrategy;
+import nz.ac.auckland.se281.strategy.LeastUsedStrategy;
+import nz.ac.auckland.se281.strategy.RandomStrategy;
 
 public class HardAi extends Ai {
   // initially use Random strategy
   public HardAi() {
-    setStrategy(new Random());
+    setStrategy(new RandomStrategy());
   }
 
   // change strategy to LeastUsed after 2 rounds then switch between LeastUsed and AvoidLast
@@ -18,12 +18,12 @@ public class HardAi extends Ai {
     if (round > 2) {
       // if round is 3, switch to LeastUsed strategy
       if (round == 3) {
-        setStrategy(new LeastUsed());
+        setStrategy(new LeastUsedStrategy());
       } else if (!wonLastRound) { // if round > 3 and lost last round, switch strategy
-        if (getStrategy() instanceof LeastUsed) {
-          setStrategy(new AvoidLast());
+        if (getStrategy() instanceof LeastUsedStrategy) {
+          setStrategy(new AvoidLastStrategy());
         } else {
-          setStrategy(new LeastUsed());
+          setStrategy(new LeastUsedStrategy());
         }
       }
     }
